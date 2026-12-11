@@ -2,14 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Produit;
-
+use App\Http\Controllers\Controller;
+use App\Services\ProduitService;
+use Illuminate\Http\JsonResponse;
 class ProduitController extends Controller
 {
+    public function __construct(
+        private ProduitService $produitService
+    ) {}
+
     public function index()
     {
-        $produits = Produit::all();
+        $produits = $this->produitService->getAll();
 
-        return view('produits.index', ['produits' => $produits]);
+        return response()->json($produits, 200);
     }
+    public function show(int $id): JsonResponse
+{
+    $produit = $this->produitService->getById($id);
+
+    return response()->json($produit, 200);
+}
 }
